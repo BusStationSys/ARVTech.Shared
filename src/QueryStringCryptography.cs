@@ -10,7 +10,7 @@
     /// </summary>
     public static class QueryStringCryptography
     {
-        private static readonly byte[] _iv = { 0x12, 0x34, 0x56, 0x78, 0x90, 0xAB, 0xCD, 0xEF };
+        private static readonly byte[] _iv = [0x12, 0x34, 0x56, 0x78, 0x90, 0xAB, 0xCD, 0xEF];
 
         /// <summary>
         /// Encrypt the given byte data using the default <c>DESCryptoServiceProvider</c>.
@@ -30,11 +30,13 @@
                 {
                     using (var ms = new MemoryStream())
                     {
-                        using (var cs = new CryptoStream(ms, des.CreateEncryptor(key, _iv), CryptoStreamMode.Write))
+                        using (var cs = new CryptoStream(ms, 
+                            des.CreateEncryptor(key,
+                                _iv), 
+                            CryptoStreamMode.Write))
                         {
-                            cs.Write(
-                                inputByteArray,
-                                0, 
+                            cs.Write(inputByteArray,
+                                0,
                                 inputByteArray.Length);
 
                             cs.FlushFinalBlock();
